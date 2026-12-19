@@ -1,51 +1,43 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow" />
-  <title>Math Notes</title>
-  <script>
-    window.MathJax = {
-      tex: {
-        inlineMath: [['$', '$'], ['\\(', '\\)']],
-        displayMath: [['$$', '$$'], ['\\[', '\\]']]
-      }
-    };
-  </script>
-  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
-  <style>
-    body {
-      max-width: 780px;
-      margin: 40px auto;
-      padding: 0 18px;
-      font-family: system-ui, -apple-system, sans-serif;
-      line-height: 1.6;
-    }
-    nav a {
-      margin-right: 14px;
-    }
-    .note-box {
-      border: 1px solid #d0d7de;
-      border-radius: 8px;
-      padding: 16px;
-      margin-top: 20px;
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maths Notes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>My Math Notes</h1>
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="calculus.html">Calculus</a>
-    <a href="algebra.html">Algebra</a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="how-to-use.html">How to use these resources</a></li>
+      <li><a href="math2601.html">Linear Algebra (MATH2601)</a></li>
+      <li><a href="terms.html">Terms of use</a></li>
+    </ul>
   </nav>
+  <main>
+    <h1>Maths Notes</h1>
+    <p class="lead">Clear, free notes and worked examples for university maths courses.</p>
+    <p>
+      Welcome! This site collects class notes, summaries and practice material in one place.
+      Everything is written to be read alongside your lectures, not to replace them.
+      If you spot a mistake, please let me know so it can be fixed.
+    </p>
+    <p>New here? Start with <a href="how-to-use.html">how to use these resources</a>.</p>
 
-  <div class="note-box">
-    <h2>Quick Formula Test</h2>
-    <p>Inline math: The derivative of $x^3$ is $3x^2$.</p>
-    <p>Display math:</p>
-    $$\int_0^1 x^2\,dx = \frac{1}{3}$$
-  </div>
+    <h2>Class notes</h2>
+    <div class="course-list">
+      <a class="course" href="math2601.html">
+        <strong>Linear Algebra (MATH2601)</strong>
+        <span>Vector spaces, linear maps, eigenvalues and more.</span>
+      </a>
+    </div>
+  </main>
+  <footer>
+    Unofficial student-made notes. Not affiliated with the university. Please check the <a href="terms.html">terms of use</a>.
+  </footer>
 </body>
 </html>

@@ -1,0 +1,103 @@
+:root {
+  --ink: #1c2530;
+  --muted: #5a6675;
+  --paper: #ffffff;
+  --panel: #f2f5f8;
+  --line: #d9e0e7;
+  --nav: #16304a;
+  --accent: #1f5f8b;
+  --accent-dark: #174a6d;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+/* ---------- Top navigation panel ---------- */
+.site-nav { background: var(--nav); }
+.site-nav ul {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  max-width: 62rem;
+  display: flex;
+  flex-wrap: wrap;
+}
+.site-nav a {
+  display: block;
+  padding: 1rem 1.1rem;
+  color: #dbe6f0;
+  text-decoration: none;
+  font-weight: 600;
+  border-bottom: 3px solid transparent;
+}
+.site-nav a:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+.site-nav a[aria-current="page"] { color: #fff; border-bottom-color: #7fb8e0; }
+.site-nav a:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+
+/* ---------- Page layout ---------- */
+main { max-width: 46rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+
+h1, h2, h3 { font-family: var(--serif); line-height: 1.25; color: var(--ink); }
+h1 { font-size: 2.4rem; margin: 0 0 1rem; }
+h2 { font-size: 1.5rem; margin: 2.5rem 0 0.75rem; }
+h3 { font-size: 1.2rem; margin: 1.75rem 0 0.5rem; }
+p, ul, ol { margin: 0 0 1rem; }
+li { margin-bottom: 0.35rem; }
+
+a { color: var(--accent); }
+a:hover { color: var(--accent-dark); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.lead { font-size: 1.2rem; color: var(--muted); }
+
+/* ---------- Course links on the home page ---------- */
+.course-list { display: grid; gap: 1rem; margin-top: 1rem; }
+.course {
+  display: block;
+  padding: 1.1rem 1.25rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 4px;
+  text-decoration: none;
+  color: var(--ink);
+}
+.course:hover { border-left-color: var(--nav); background: #e9eef3; }
+.course strong { display: block; font-family: var(--serif); font-size: 1.2rem; color: var(--accent); }
+.course span { color: var(--muted); }
+
+/* ---------- Notes list on course pages ---------- */
+.notes { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+.notes li { margin: 0; padding: 0.8rem 0; border-bottom: 1px solid var(--line); }
+.notes .meta { color: var(--muted); font-size: 0.95rem; }
+
+.callout {
+  padding: 1rem 1.25rem;
+  background: var(--panel);
+  border-left: 4px solid var(--accent);
+  border-radius: 4px;
+}
+
+footer {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 2.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 600px) {
+  h1 { font-size: 1.9rem; }
+  main { padding-top: 2rem; }
+}
