@@ -26,9 +26,8 @@ body {
 .site-nav { background: var(--nav); }
 .site-nav ul {
   list-style: none;
-  margin: 0 auto;
-  padding: 0 1.25rem;
-  max-width: 62rem;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-wrap: wrap;
 }
