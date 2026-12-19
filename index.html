@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Math Notes</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  <style>
+    body {
+      max-width: 780px;
+      margin: 40px auto;
+      padding: 0 18px;
+      font-family: system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+    }
+    nav a {
+      margin-right: 14px;
+    }
+    .note-box {
+      border: 1px solid #d0d7de;
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>My Math Notes</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="calculus.html">Calculus</a>
+    <a href="algebra.html">Algebra</a>
+  </nav>
+
+  <div class="note-box">
+    <h2>Quick Formula Test</h2>
+    <p>Inline math: The derivative of $x^3$ is $3x^2$.</p>
+    <p>Display math:</p>
+    $$\int_0^1 x^2\,dx = \frac{1}{3}$$
+  </div>
+</body>
+</html>
