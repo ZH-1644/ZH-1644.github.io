@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/computer-modern@0.1.3/cmu-serif.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>input — Solutions</title>
+  <style>
+    body {
+      font-family: "Computer Modern Serif", Georgia, serif;
+      font-size: 1.08rem;
+      line-height: 1.65;
+      max-width: 820px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      color: #1f2937;
+    }
+    .top-nav {
+      margin-bottom: 1.5rem;
+      font-size: 0.98rem;
+    }
+    .top-nav a {
+      color: #1d4ed8;
+      text-decoration: none;
+      margin-right: 1rem;
+    }
+    .top-nav a:hover {
+      text-decoration: underline;
+    }
+    .q-box {
+      border-left: 4px solid #15803d;
+      background: #f0fdf4;
+      padding: 1rem 1.25rem;
+      border-radius: 6px;
+      margin: 1.5rem 0;
+    }
+    .q-box .q-title {
+      font-weight: 700;
+      color: #166534;
+    }
+    .q-box.qr-box {
+      border-left-color: #b91c1c;
+      background: #fef2f2;
+    }
+    .q-box.qr-box .q-title {
+      color: #991b1b;
+    }
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 0.5rem;
+    }
+    .sol-box {
+      border-left: 4px solid #6d28d9;
+      background: #f5f3ff;
+      padding: 1rem 1.25rem;
+      border-radius: 6px;
+      margin: 1.5rem 0;
+    }
+    summary.sol-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      width: 100%;
+      cursor: pointer;
+      list-style: none;
+      user-select: none;
+    }
+    summary.sol-top::-webkit-details-marker {
+      display: none;
+    }
+    .sol-title {
+      font-weight: 700;
+      color: #5b21b6;
+    }
+    .sol-title::before {
+      content: "▸ ";
+    }
+    details[open] > summary.sol-top .sol-title::before {
+      content: "▾ ";
+    }
+    details[open] > summary.sol-top {
+      margin-bottom: 0.6rem;
+    }
+    .q-box p, .sol-box p, .comment-box p, ol.alpha-list li {
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+    }
+    ol.alpha-list {
+      list-style-type: lower-alpha;
+      padding-left: 1.6rem;
+      margin: 0.5rem 0;
+    }
+    ol.alpha-list li {
+      margin-bottom: 0.6rem;
+    }
+    .sub-heading {
+      font-style: italic;
+      font-weight: 600;
+      margin-top: 0.9rem;
+      margin-bottom: 0.35rem;
+    }
+    .comment-box {
+      border-left: 3px solid #9ca3af;
+      background: #f9fafb;
+      padding: 0.75rem 1.1rem;
+      border-radius: 6px;
+      margin: 0.9rem 0 1.5rem;
+      font-size: 0.98rem;
+    }
+    a.jump-link {
+      color: #4f46e5;
+      text-decoration: none;
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+    a.jump-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [["$", "$"], ["\\(", "\\)"]],
+        displayMath: [["$$", "$$"], ["\\[", "\\]"]],
+        macros: {
+          imp: "\\Rightarrow",
+          ds: "\\displaystyle",
+          rec: ["\\frac{1}{#1}", 1],
+          drec: ["\\dfrac{1}{#1}", 1],
+          half: "\\frac{1}{2}",
+          fhalf: ["\\frac{#1}{2}", 1],
+          rbracelr: ["\\left(#1\\right)", 1],
+          sbracelr: ["\\left[#1\\right]", 1],
+          bracelr: ["\\left\\{#1\\right\\}", 1],
+          abs: ["\\left|#1\\right|", 1],
+          inv: "^{-1}",
+          A: "\\mathbb{A}",
+          B: "\\mathbb{B}",
+          C: "\\mathbb{C}",
+          D: "\\mathbf{D}",
+          E: "\\mathbb{E}",
+          F: "\\mathbb{F}",
+          G: "\\mathbb{G}",
+          I: "\\mathbb{I}",
+          J: "\\mathbb{J}",
+          K: "\\mathbb{K}",
+          M: "\\mathbb{M}",
+          N: "\\mathbb{N}",
+          Q: "\\mathbb{Q}",
+          R: "\\mathbb{R}",
+          T: "\\mathbb{T}",
+          U: "\\mathbb{U}",
+          V: "\\mathbb{V}",
+          W: "\\mathbb{W}",
+          X: "\\mathbb{X}",
+          Y: "\\mathbb{Y}",
+          Z: "\\mathbb{Z}",
+          ddx: ["\\frac{d}{dx}\\left(#1\\right)", 1],
+          diff: ["\\frac{d}{d#1}\\left(#2\\right)", 2],
+          dd: ["\\frac{d #1}{d #2}", 2],
+          po: ["\\frac{\\partial}{\\partial #1}", 1],
+          pd: ["\\frac{\\partial #1}{\\partial #2}", 2],
+          pdiff: ["\\frac{\\partial}{\\partial #1}\\left(#2\\right)", 2],
+          pk: ["\\ker\\left((T-#1 I)^{#2}\\right)", 2],
+          dimr: ["\\dim\\left(#1\\right)", 1],
+          dker: ["\\ker\\left(#1\\right)", 1],
+          bd: ["\\mathbf{#1}", 1],
+          x: "\\mathbf{x}",
+          y: "\\mathbf{y}",
+          z: "\\mathbf{z}",
+          w: "\\mathbf{w}",
+          vv: "\\mathbf{v}",
+          bb: "\\mathbf{b}",
+          uu: "\\mathbf{u}",
+          e: "\\mathbf{e}",
+          unit: ["\\hat{\\mathbf{#1}}", 1],
+          zvec: "\\mathbf{0}",
+          veca: ["\\overrightarrow{#1}", 1],
+          norm: ["\\left\\lVert #1 \\right\\rVert", 1],
+          grad: "\\nabla",
+          del: "\\text{del}",
+          row: "\\text{row}",
+          col: "\\text{col}",
+          vspan: ["\\operatorname{span}\\left(#1\\right)", 1],
+          rank: ["\\operatorname{rank}\\left(#1\\right)", 1],
+          vker: ["\\operatorname{ker}\\left(#1\\right)", 1],
+          im: ["\\operatorname{im}\\left(#1\\right)", 1],
+          nullity: ["\\operatorname{nullity}\\left(#1\\right)", 1],
+          triv: "\\{\\mathbf{0}\\}",
+          vset: ["\\left\\{\\mathbf{#1}_1,\\cdots,\\mathbf{#1}_{#2}\\right\\}", 2],
+          id: "\\text{id}",
+          GL: "\\text{GL}",
+          tr: ["\\text{tr}\\left(#1\\right)", 1],
+          inner: ["\\left\\langle #1,\\,#2 \\right\\rangle", 2],
+          emptyinner: "\\langle \\cdot \\rangle",
+          proj: ["\\text{proj}_{#1}\\left(#2\\right)", 2],
+          ceil: ["\\left\\lceil #1 \\right\\rceil", 1],
+          floor: ["\\left\\lfloor #1 \\right\\rfloor", 1],
+          Re: "\\text{Re}",
+          Im: "\\text{Im}"
+        }
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <nav class="top-nav"><a href="questions.html">Questions</a><a href="solutions.html">All Solutions</a></nav>
+  <section id="sol-1" class="sol-box">
+    <details id="details-1">
+      <summary class="sol-top">
+        <span class="sol-title">Solution 1</span>
+        <a class="jump-link" href="questions.html#q-1" onclick="event.stopPropagation();">← Back to Question 1</a>
+      </summary>
+      <p>We have</p>
+    \[
+    T(\zvec)=T(\zvec+1\zvec)=T(\zvec)+1T(\zvec)=T(\zvec)+T(\zvec),
+    \]
+    <p>and subtracting $T(\zvec)$ from both sides
+    gives $T(\zvec)=\zvec$.</p>
+    </details>
+  </section>
+  <section id="sol-2" class="sol-box">
+    <details id="details-2">
+      <summary class="sol-top">
+        <span class="sol-title">Solution 2</span>
+        <a class="jump-link" href="questions.html#q-2" onclick="event.stopPropagation();">← Back to Question 2</a>
+      </summary>
+      <ol class="alpha-list">
+<li>Suppose (1) holds.
+        Let $\vv_1,\vv_2 \in V$ and $\lambda \in \F$.
+        Then
+        \[
+        T(\vv_1+\vv_2)=T(\vv_1 +1\vv_2)=T(\vv_1)+1T(\vv_2)=T(\vv_1)+T(\vv_2),
+        \]
+        so $T$ preserves addition.
+        Now
+        \[
+        T(\lambda \vv_1)=T(\zvec+\lambda \vv_1)
+        =T(\zvec)+\lambda T(\vv_1),
+        \]
+        but $T(\zvec)=\zvec$ (see the previous question),
+        so $T(\lambda \vv_1)=\lambda T(\vv_1)$.
+        Therefore $T$ preserves scalar multiplication,
+        and so we have shown that (2) holds.</li>
+</ol>
+    </details>
+  </section>
+  <section id="sol-3" class="sol-box">
+    <details id="details-3">
+      <summary class="sol-top">
+        <span class="sol-title">Solution 3</span>
+        <a class="jump-link" href="questions.html#q-3" onclick="event.stopPropagation();">← Back to Question 3</a>
+      </summary>
+      <p>Let $S=\bracelr{\vv_1,\dots,\vv_n}$.
+    First we show that $T(\vspan{S})\subset \vspan{T(S)}$.
+    Let $\y \in T(\vspan{S})$.
+    Then we can write</p>
+    \[
+    \y=T\rbracelr{\sum_{i=1}^n \lambda_i \vv_i}
+    \]
+    <p>for some scalars $\lambda_i$.
+    Using the linearity of $T$, we have</p>
+    \[
+    \y= \sum_{i=1}^n \lambda_i T(\vv_i).
+    \]
+    <p>Since $T(S)=\bracelr{T(\vv_1),\dots,T(\vv_n)}$,
+    we clearly have $\y \in \vspan{T(S)}$,
+    and so $T(\vspan{S})$
+    is a subset of  $\vspan{T(S)}$.</p>
+    <p>For the reverse inclusion, suppose $\y \in \vspan{T(S)}$.
+    Then</p>
+    \[
+    \y=\sum_{i=1}^n \lambda_i T(\vv_i)
+    \]
+    <p>for some scalars $\lambda_i$.
+    Using the linearity of $T$, we have</p>
+    \[
+    \y=T\rbracelr{\sum_{i=1}^n \lambda_i \vv_i} \in T(\vspan{S}),
+    \]
+    <p>so the reverse inclusion holds as well.</p>
+    </details>
+  </section>
+  <section id="sol-4" class="sol-box">
+    <details id="details-4">
+      <summary class="sol-top">
+        <span class="sol-title">Solution 4</span>
+        <a class="jump-link" href="questions.html#q-4" onclick="event.stopPropagation();">← Back to Question 4</a>
+      </summary>
+      <p>Suppose $\bracelr{T(\bd{v}_1),\cdots,T(\bd{v}_n)}$
+    is linearly independent, and suppose</p>
+    \[
+    \sum_{i=1}^n \lambda_i \bd{v}_i = \bd{0},
+    \]
+    <p>for some scalars $\lambda_i$.
+    Then, taking $T$ of both sides and using linearity, we have</p>
+    \[
+    \sum_{i=1}^n \lambda_i T(\bd{v}_i) =\bd{0}.
+    \]
+    <p>Since $\bracelr{T(\bd{v}_1),\cdots,T(\bd{v}_n)}$ is independent,
+    we have $\lambda_i=0$
+    for all $i$, so $\vset{v}{n}$ is independent.</p>
+    </details>
+  </section>
+  <section id="sol-5" class="sol-box">
+    <details id="details-5">
+      <summary class="sol-top">
+        <span class="sol-title">Solution 5</span>
+        <a class="jump-link" href="questions.html#q-5" onclick="event.stopPropagation();">← Back to Question 5</a>
+      </summary>
+      <p>Since $B$ is a spanning set for $U$,
+    $T(B)=\bracelr{T(\uu_1),\dots,T(\uu_k)}$ is a spanning set for $T(U)$.
+    So the dimension of $T(U)$
+    is less than or equal to the size of the spanning set $T(B)$,
+    which is the same as the dimension of $U$.
+    Thus $\dim(T(U))\leq \dim(U)$.</p>
+    </details>
+  </section>
+  <div class="comment-box"><div class="sub-heading">Comments.</div><p>In general, to prove $\dim(X)\leq k$,
+you can show there is a spanning set for $X$
+of size $k$, because then the dimension has to be
+less than or equal to the size of the spanning set.</p></div>
+  <section id="sol-6" class="sol-box">
+    <details id="details-6">
+      <summary class="sol-top">
+        <span class="sol-title">Solution 6</span>
+        <a class="jump-link" href="questions.html#q-6" onclick="event.stopPropagation();">← Back to Question 6</a>
+      </summary>
+      <p>We have $\im{T}\leq W$,
+    and so $\dim(\im{T})\leq \dim(W)$,
+    but $\rank{T}=\dim(\im{T})$, so the result follows.</p>
+    </details>
+  </section>
+  <section id="sol-7" class="sol-box">
+    <details id="details-7">
+      <summary class="sol-top">
+        <span class="sol-title">Solution 7</span>
+        <a class="jump-link" href="questions.html#q-7" onclick="event.stopPropagation();">← Back to Question 7</a>
+      </summary>
+      
+    </details>
+  </section>
+  <section id="sol-8" class="sol-box">
+    <details id="details-8">
+      <summary class="sol-top">
+        <span class="sol-title">Solution 8</span>
+        <a class="jump-link" href="questions.html#q-8" onclick="event.stopPropagation();">← Back to Question 8</a>
+      </summary>
+      <ol class="alpha-list">
+<li>Suppose
+        \[
+        \sum_{i} \lambda_i \uu_i+\sum_i \mu_i \vv_i =\zvec,\tag{*}
+        \]
+        for some scalars $\lambda_i$ and some scalars $\mu_i$.
+        We know each $\uu_i \in \ker(T)$; the only way to make use of this fact
+        is by taking $T$ of both sides in the above equation.
+        Using the linearity of $T$, we obtain
+        \[
+        \sum_i \mu_i T(\vv_i)=\zvec.
+        \]
+        Now, this is a linear combination of $B_\text{im}$
+        equalling the zero vector, so $\mu_i=0$ for all $i$,
+        because $B_\text{im}$ is linearly independent.
+        Thus (*) simplifies to
+        \[
+        \sum_i \lambda_i \uu_i =\zvec,
+        \]
+        which gives $\lambda_i=0$ for all $i$
+        because $B_{\ker}$ is linearly independent.
+        Thus $B$ is linearly independent.</li>
+<li>Let $\vv \in V$.
+        Then since $T(\vv)\in \im{T}$, we can write
+        it in terms of $B_{\text{im}}$:
+        \[
+        T(\vv)=\sum_i \mu_i T(\vv_i)=T\rbracelr{\sum_i \mu_i \vv_i}.
+        \]</li>
+<li>Let $\vv \in V$.
+        Then
+        \[
+        T(\vv)=T\rbracelr{\sum_i \mu_i \vv_i}
+        \]
+        for some scalars $\mu_i$.
+        Writing this as
+        \[
+        T\rbracelr{\vv-\sum_i \mu_i \vv_i}=\zvec,
+        \]
+        we see that
+        \[
+        \vv -\sum_i \mu_i \vv_i\in \ker(T).
+        \]
+        So we can write $\vv -\sum_i \mu_i \vv_i$
+        in terms of $B_{\text{ker}}$:
+        \begin{align*}
+            \vv -\sum_i \mu_i \vv_i  &=\sum_i \lambda_i \uu_i\\
+            \vv &= \sum_i \lambda_i \uu_i +\sum_i \mu_i \vv_i \in \vspan{B}.
+        \end{align*}
+        Thus $B$ is spanning.
+        Since we showed $B$ is linearly independent also,
+        it is a linearly independent spanning set, so is a basis for $V$.
+        And the number of vectors in $B$ is $m+k=\rank{T}+\nullity{T}$,
+        so
+        \[
+        \rank{T}+\nullity{T}=\dim(V).
+        \]</li>
+</ol>
+    </details>
+  </section>
+  <section id="sol-9" class="sol-box">
+    <details id="details-9">
+      <summary class="sol-top">
+        <span class="sol-title">Solution 9</span>
+        <a class="jump-link" href="questions.html#q-9" onclick="event.stopPropagation();">← Back to Question 9</a>
+      </summary>
+      <p>We have $\im{T}\leq W$,
+    so $\rank{T}\leq \dim(W)$.
+    To show the bound against $\dim(V)$, we use the rank-nullity theorem:</p>
+    \[
+    \rank{T}+\nullity{T}=\dim(V).
+    \]
+    <p>We have $\rank{T}=\dim(V)-\nullity{T}\leq \dim(V)$,
+    since $\nullity{T}\geq 0$.
+    Thus we have $\rank{T}\leq \dim(V)$ and $\rank{T}\leq \dim(W)$
+    so $\rank{T}\leq \min \rbracelr{\dim(V),\dim(W)}$.</p>
+    </details>
+  </section>
+  <section id="sol-10" class="sol-box">
+    <details id="details-10">
+      <summary class="sol-top">
+        <span class="sol-title">Solution 10</span>
+        <a class="jump-link" href="questions.html#q-10" onclick="event.stopPropagation();">← Back to Question 10</a>
+      </summary>
+      <p>Suppose $T$ is injective.
+    Take any $\uu \in \ker(T)$; we will show $\uu=\zvec$.
+    Since $T$ is a linear map, we have</p>
+    \[
+    T(\uu)=T(\zvec)=\zvec,
+    \]
+    <p>but because $T$ is injective, we must have $\uu=\zvec$.
+    Thus the kernel is trivial.</p>
+    <p>For the converse, suppose $T$ has a trivial kernel.
+    Now, if $T(\x)=T(\y)$,
+    we have $T(\x-\y)=\zvec$ by linearity,
+    and so $\x-\y \in \ker(T)$.
+    But $\ker(T)=\triv$, so $\x-\y=\zvec$,
+    meaning $\x=\y$. Therefore $T$ is injective.</p>
+    </details>
+  </section>
+  <section id="sol-11" class="sol-box">
+    <details id="details-11">
+      <summary class="sol-top">
+        <span class="sol-title">Solution 11</span>
+        <a class="jump-link" href="questions.html#q-11" onclick="event.stopPropagation();">← Back to Question 11</a>
+      </summary>
+      <p>Suppose $T$ is surjective.
+    Then $\im{T}=W$ (note that the range is $\im{T}$).
+    Thus $\rank{T}=\dim(W)$ by taking dimensions.</p>
+    <p>Suppose $\rank{T}=\dim(W)$.
+    Then since we know $\im{T}\leq W$,
+    and $\dim(\im{T})=\dim(W)$,
+    we must have $\im{T}=W$ (see a previous question).
+    Thus $T$ is surjective.</p>
+    </details>
+  </section>
+  <section id="sol-12" class="sol-box">
+    <details id="details-12">
+      <summary class="sol-top">
+        <span class="sol-title">Solution 12</span>
+        <a class="jump-link" href="questions.html#q-12" onclick="event.stopPropagation();">← Back to Question 12</a>
+      </summary>
+      <p>Since $T$ is injective,
+    we have $\ker(T)=\triv$,
+    meaning $\nullity{T}=0$.
+    By the rank nullity theorem we have $\rank{T}=\dim(V)$.
+    Now, since $\rank{T}\leq \dim(W)$,
+    we have $\dim(V)\leq \dim(W)$.</p>
+    </details>
+  </section>
+  <section id="sol-13" class="sol-box">
+    <details id="details-13">
+      <summary class="sol-top">
+        <span class="sol-title">Solution 13</span>
+        <a class="jump-link" href="questions.html#q-13" onclick="event.stopPropagation();">← Back to Question 13</a>
+      </summary>
+      <p>Since $T$ is surjective,
+    we have $\rank{T}=\dim(W)$.
+    But $\rank{T}\leq \dim(V)$
+    (see a previous question),
+    so we have $\dim(W)\leq \dim(V)$ as required.</p>
+    </details>
+  </section>
+  <section id="sol-14" class="sol-box">
+    <details id="details-14">
+      <summary class="sol-top">
+        <span class="sol-title">Solution 14</span>
+        <a class="jump-link" href="questions.html#q-14" onclick="event.stopPropagation();">← Back to Question 14</a>
+      </summary>
+      <p>We have
+    \begin{align*}
+        \vspan{S}&=V\\
+        T\rbracelr{\vspan{S}} &= T(V)\\
+        \vspan{T(S)}&=\im{T},
+    \end{align*}
+    where we note that $T(V)=\im{T}$.</p>
+    </details>
+  </section>
+  <section id="sol-15" class="sol-box">
+    <details id="details-15">
+      <summary class="sol-top">
+        <span class="sol-title">Solution 15</span>
+        <a class="jump-link" href="questions.html#q-15" onclick="event.stopPropagation();">← Back to Question 15</a>
+      </summary>
+      <p>Suppose $T$ is surjective.
+    We want to show that there is a set $S$ in $V$
+    such that $\vspan{T(S)}=W$.
+    But noting that $\vspan{T(S)}=T(\vspan{S})$
+    (see a previous question),
+    we just need $T(\vspan{S})=W$.
+    Now, we know $T$ is surjective,
+    which means $\im{T}=T(V)=W$.
+    So ideally we would take $S$ to be a set
+    where $\vspan{S}=V$.
+    Since $V$ is finite-dimensional,
+    $V$ has a finite spanning set $S$,
+    and so we have $\vspan{T(S)}=W$.</p>
+    <p>For the converse, suppose $S=\vset{v}{m} \subset V$
+    and that $T(S)=\bracelr{T(\vv_1),\dots,T(\vv_m)}$
+    is a spanning set for $W$.
+    We show that any $\w \in W$
+    is in the image of $T$.
+    Let $\w\in W$, then we have</p>
+    \[
+    \w=\sum_i \lambda_i T(\vv_i)=T\rbracelr{\sum_i \lambda_i\vv_i},
+    \]
+    <p>for some scalars $\lambda_i$, meaning $\w\in \im{T}$.
+    Thus $T$ is surjective.</p>
+    </details>
+  </section>
+  <section id="sol-16" class="sol-box">
+    <details id="details-16">
+      <summary class="sol-top">
+        <span class="sol-title">Solution 16</span>
+        <a class="jump-link" href="questions.html#q-16" onclick="event.stopPropagation();">← Back to Question 16</a>
+      </summary>
+      <p>For any linear map $T$,
+    we have shown that if $\bracelr{T(\vv_1),\dots,T(\vv_n)}$
+    is linearly independent,
+    then so is $\vset{v}{n}$ (see a previous question).</p>
+    <p>Suppose $\vset{v}{n}$ is linearly independent.
+    Now suppose</p>
+    \[
+    \sum_{i}\lambda_i T(\vv_i)=\zvec,
+    \]
+    <p>for some scalars $\lambda_i$.
+    Then</p>
+    \[
+    T\rbracelr{\sum_i \lambda_i \vv_i} =\zvec.
+    \]
+    <p>Since $T$ is injective, it has a trivial kernel, so</p>
+    \[
+    \sum_i \lambda_i \vv_i=\zvec.
+    \]
+    <p>Because $\vset{v}{n}$ is linearly independent,
+    we have $\lambda_i=0$ for all $i$,
+    so $\bracelr{T(\vv_1),\dots,T(\vv_n)}$
+    is also linearly independent.</p>
+    </details>
+  </section>
+  <section id="sol-17" class="sol-box">
+    <details id="details-17">
+      <summary class="sol-top">
+        <span class="sol-title">Solution 17</span>
+        <a class="jump-link" href="questions.html#q-17" onclick="event.stopPropagation();">← Back to Question 17</a>
+      </summary>
+      <p>Suppose $B_U =\vset{u}{k}$
+    is a basis for $U$.
+    Then since $T$ is linearly independent,
+    $\bracelr{T(\uu_1),\dots,T(\uu_k)}$
+    is linearly independent in $T(U)$
+    (see a previous question).
+    We can also show it is spanning, since</p>
+    \[
+    \vspan{T(B_U)}=T\rbracelr{\vspan{B_U}}
+    =T\rbracelr{U},
+    \]
+    <p>since $B_U$ spans $U$.
+    Thus $T(B)$ is a linearly independent
+    spanning set for $T(U)$,
+    so is a basis for $T(U)$.
+    And clearly $T(B)$ has the same number of vectors
+    as $B$, which is the dimension of $U$,
+    so $\dim(T(U))=\dim(U)$.</p>
+    </details>
+  </section>
+  <div class="comment-box"><div class="sub-heading">Comments.</div><p>This actually came in handy in the 2026 final exam
+for 2601 so make sure you remember this.</p></div>
+  <section id="sol-18" class="sol-box">
+    <details id="details-18">
+      <summary class="sol-top">
+        <span class="sol-title">Solution 18</span>
+        <a class="jump-link" href="questions.html#q-18" onclick="event.stopPropagation();">← Back to Question 18</a>
+      </summary>
+      <ol class="alpha-list">
+<li>Suppose $T$ is invertible.
+        Since $T$ is injective, we have $\nullity{T}=0$.
+        And since $T$ is surjective, we have $\rank{T}=\dim(W)$.
+        Thus by the rank-nullity theorem we have
+        $\dim (W) + 0=\dim(V)$ and so $\dim (V) = \dim (W)$.</li>
+<li>Since $T$ is injective we have $\nullity{T}=0$.
+        Then by the rank-nullity theorem we have
+        $\rank{T}=\dim(V)$. Since $\dim (V) = \dim (W)$ we have
+        $\rank{T}=\dim (W)$ and so $T$ is surjective.
+        Thus it is injective and surjective so its invertible.</li>
+<li>Since $T$ is surjective we have $\rank{T}=\dim W$.
+        Then by the rank-nullity theorem we have
+        $\dim (W) +\nullity{T}=\dim (V)$.
+        But $\dim (V) = \dim (W)$ by assumption,
+        so we have $\nullity{T} =0$,
+        meaning $T$ is injective.
+        Thus $T$ is invertible.</li>
+</ol>
+    </details>
+  </section>
+  <section id="sol-19" class="sol-box">
+    <details id="details-19">
+      <summary class="sol-top">
+        <span class="sol-title">Solution 19</span>
+        <a class="jump-link" href="questions.html#q-19" onclick="event.stopPropagation();">← Back to Question 19</a>
+      </summary>
+      <ol class="alpha-list">
+<li>To show $\rank{ST}\leq \rank{S}$,
+        we can show that $\im{ST}\leq \im{S}$.
+        Indeed, if $\y\in \im{ST}$,
+        then $\y =S(T(\x))$ for some $\x$,
+        so clearly $\y \in \im{S}$.
+        Thus $\im{ST}\leq \im{S}$,
+        and so the result follows by taking dimensions.</li>
+<li>We don't know whether to use the rank-nullity
+        theorem on $T$ or on $ST$ (or both).
+        We will use it on both and see what we can gather:
+        \begin{align*}
+            \rank{T}+\nullity{T}&=\dim(U),\\
+            \rank{ST}+\nullity{ST} &= \dim(U).
+        \end{align*}
+        Note that the $U$ is the domain of both $T$
+        and $ST$.
+        Equating the above two results gives
+        \[
+        \rank{ST}=\rank{T}+\nullity{T}-\nullity{ST}.\tag{*}
+        \]
+        Ideally we want to show $\nullity{T}-\nullity{ST}\leq 0$,
+        meaning $\nullity{T}\leq \nullity{ST}$.
+        We can do this by showing $\ker(T)\leq \ker(ST)$:
+        clearly if $T(\x)=\zvec$ then $S(T(\x))=\zvec$.
+        Thus $\nullity{T}-\nullity{ST}\leq 0$,
+        and applying this to (*) yields $\rank{ST}\leq \rank{T}$.</li>
+</ol>
+    </details>
+  </section>
+  <div class="comment-box"><div class="sub-heading">Comments.</div><p>To show $\dim{X}\leq \dim{Y}$, we
+can try to show $X$ is a subspace of $Y$.</p></div>
+  <section id="sol-20" class="sol-box">
+    <details id="details-20">
+      <summary class="sol-top">
+        <span class="sol-title">Solution 20</span>
+        <a class="jump-link" href="questions.html#q-20" onclick="event.stopPropagation();">← Back to Question 20</a>
+      </summary>
+      <ol class="alpha-list">
+<li>If $\y \in \im{S+T}$ then $\y=(S+T)(\x)$
+        for some $\x$,
+        and so $\y=S(\x)+T(\x)$,
+        thus $\y \in \im{S}+\im{T}$ ($\y$ is a vector in $\im{S}$
+        plus a vector in $\im{T}$).</li>
+<li>By taking dimensions, we obtain
+        \[
+        \rank{S+T}\leq \dim(\im{S}+\im{T}).
+        \]
+        Now we know that the dimension
+        of a sum is less than or equal to the sum of the dimensions,
+        so
+        \[
+        \rank{S+T}\leq \dim(\im{S})+\dim(\im{T})=\rank{S}+\rank{T}.
+        \]</li>
+</ol>
+    </details>
+  </section>
+  <section id="sol-21" class="sol-box">
+    <details id="details-21">
+      <summary class="sol-top">
+        <span class="sol-title">Solution 21</span>
+        <a class="jump-link" href="questions.html#q-21" onclick="event.stopPropagation();">← Back to Question 21</a>
+      </summary>
+      <ol class="alpha-list">
+<li>Suppose $\y = T\mid_{\ker(ST)} (\x)$
+        for some $\x \in \ker(ST)$.
+        We show $\y \in \ker(S)$. We have
+        \[
+        S(\y)=S(T\mid_{\ker(ST)} (\x))
+        =S(T(\x))
+        =\zvec,
+        \]
+        where we note that $T\mid_{\ker(ST)}(\x)=T(\x)$,
+        and also note that $\x \in \ker(ST)$.
+        Thus $\y \in \ker(S)$ and the result follows.</li>
+<li>We have
+        \[
+        \rank{T|_{\ker(ST)}}+\nullity{T|_{\ker(ST)}}=\nullity{ST}.\tag{*}
+        \]
+        From part (a) we deduce
+        that $\rank{T\mid_{\ker(ST)}}\leq \nullity{S}$.
+        Now we just need to argue why $\nullity{T|_{\ker(ST)}}\leq \nullity{T}$,
+        and then applying these inequalities to (*) will give
+        us the desired inequality for $\nullity{ST}$.
+        We can show that $\ker\rbracelr{T\mid_{\ker(ST)}} \leq \ker(T)$;
+        clearly if $T\mid_{\ker(ST)}(\x)=\zvec$
+        then $T(\x)=\zvec$ also.
+        Thus 
+        \[
+        \nullity{ST}=\rank{T\mid_{\ker(ST)}}+\nullity{T\mid_{\ker(ST)}}
+        \leq \nullity{S}+\nullity{T}.
+        \]</li>
+</ol>
+    </details>
+  </section>
+  <section id="sol-22" class="sol-box">
+    <details id="details-22">
+      <summary class="sol-top">
+        <span class="sol-title">Solution 22</span>
+        <a class="jump-link" href="questions.html#q-22" onclick="event.stopPropagation();">← Back to Question 22</a>
+      </summary>
+      <ol class="alpha-list">
+<li>Suppose (1) holds, so $V=\ker(T)+\im{T}$.
+    By the rank-nullity theorem we have
+    \[
+    \dim(V)=\rank{T}+\nullity{T}.
+    \]
+    So $\dim(\ker(T)+\im{T})=\dim(\ker(T))+\dim(\im{T})$,
+    meaning the sum must be direct (see a previous question).
+    Thus (2) holds.
+    Now clearly (2) implies (1),
+    so we must have (1) and (2) as equivalent statements.</li>
+<li>Clearly (2) implies (3),
+    since if the sum is direct then the spaces have trivial intersection.
+    Now, suppose (3) holds.
+    Then $\ker(T)+\im{T}$ is a direct sum,
+    and so
+    \[
+    \dim(\ker(T)+\im{T})=\dim(\ker(T))+\dim(\im{T})=\dim(V).
+    \]
+    Thus $\ker(T)+\im{T}$ is a subspace of $V$
+    but with the same dimension of $V$.
+    Thus $\ker(T)+\im{T}=V$, and this is a direct sum,
+    so (2) holds.
+    Thus (2) and (3) are equivalent.</li>
+<li>Suppose (3) holds.
+    Now, if $T^2(\x)=\zvec$,
+    then $T(\y)=\zvec$ where $\y=T(\x)\in \im{T}$.
+    But then $\y \in \ker{T}\cap \im{T}=\triv$,
+    so $\y=\zvec$, meaning $T(\x)=\zvec$.
+    Therefore $\ker(T^2)\subset \ker(T)$.
+    And clearly we have $\ker(T)\subset \ker(T^2)$
+    (think about why), so we must have $\ker(T^2)=\ker(T)$,
+    meaning (4) holds.
+
+    Conversely, if (4) holds,
+    then given $\y =T(\x)\in \im{T} \cap \ker(T)$,
+    we have $T(\y)=T^2(\x)=\zvec$,
+    so $T(\x)=\zvec$ (since $\ker(T^2)=\ker(T)$),
+    and so $\y=\zvec$, proving (3) holds.</li>
+<li>Note that (5) is equivalent to $\ker(T^2) \subset \ker(T)$.
+    Since $\ker(T)\subset \ker(T^2)$ automatically,
+    (5) is equivalent to (4).</li>
+</ol>
+    </details>
+  </section>
+  <section id="sol-23" class="sol-box">
+    <details id="details-23">
+      <summary class="sol-top">
+        <span class="sol-title">Solution 23</span>
+        <a class="jump-link" href="questions.html#q-23" onclick="event.stopPropagation();">← Back to Question 23</a>
+      </summary>
+      <ol class="alpha-list">
+<li>A function must assign only one output
+        to a given input.
+        Now, given $\x =\sum_i \lambda_i \vv_i$,
+        we would have
+        \[
+        \sbracelr{\x}_B =\colvec{\lambda_1,\vdots,\lambda_n}.
+        \]
+        But if we could also write $\x=\sum_i \mu_i \vv_i$
+        for some possibly different scalars $\mu_i$,
+        then the rule would give 
+        \[
+        \sbracelr{\x}_B =\colvec{\mu_1,\vdots,\mu_n},
+        \]
+        which would mean there are multiple possible outputs for $\x$.
+        Now, because $B$ is a basis, it is linearly independent,
+        and so representations of vectors in terms of $B$ are unique
+        (this is an important fact to know for linearly independent sets!).
+        Indeed, if
+        \[
+        \sum_i \lambda_i \vv_i=\sum_i\mu_i\vv_i,
+        \]
+        then $\sum_i (\lambda_i-\mu_i)\vv_i=0$
+        and linearly independence gives $\lambda_i=\mu_i$
+        for all $i$; thus representations are unique.
+        Therefore the coordinate vector mapping
+        gives one output for a given input
+        so is a valid function.</li>
+<li>Let $\x,\y \in V$
+        and $\alpha \in \F$; we will show that 
+        $\sbracelr{\x+\alpha \y}_B =\sbracelr{\x}_B +\alpha \sbracelr{\y}_B$.
+        We can write $\x$ and $\y$ in terms of the basis;
+        suppose $\x=\sum_i \lambda_i \vv_i$
+        and $\y =\sum_i \mu_i \vv_i$.
+        Then we have
+        \[
+        \sbracelr{\x+\alpha \y}_B =\sbracelr{\sum_i \lambda_i \vv_i +\alpha \sum_i \mu_i \vv_i}_B
+        =\sbracelr{\sum_i (\lambda_i +\alpha \mu_i)\vv_i}
+        =\colvec{\lambda_1+\alpha \mu_1,\vdots,\lambda_n +\alpha \mu_n}.
+        \]
+        Now
+        \[
+        \sbracelr{\x}_B +\alpha \sbracelr{\y}_B
+        =\sbracelr{\sum_i \lambda_i \vv_i}_B +\alpha \sbracelr{\sum_i \mu_i \vv_i}_B
+        =\colvec{\lambda_1,\vdots,\lambda_n} +\alpha \colvec{\mu_1,\vdots,\mu_n}
+        =\colvec{\lambda_1+\alpha\mu_1,\vdots,\lambda_n +\alpha \mu_n}.
+        \]
+        Thus $\sbracelr{\x+\alpha \y}_B =\sbracelr{\x}_B +\alpha \sbracelr{\y}_B$
+        and so the coordinate vector function is a linear map.</li>
+<li>Note that $\dim(V)=\dim\rbracelr{\R^n}=n$,
+        so it suffices to show the map is injective.
+        We will show it has a trivial kernel.
+        Suppose $\sbracelr{\x}_B =\zvec$.
+        Then 
+        \[
+        \x=0\vv_1+\dots+0\vv_n=\zvec,
+        \]
+        so the kernel is trivial.
+        Therefore the map is injective and thus invertible
+        (since the domain and codomain have the same dimension).</li>
+</ol>
+    </details>
+  </section>
+  <section id="sol-24" class="sol-box">
+    <details id="details-24">
+      <summary class="sol-top">
+        <span class="sol-title">Solution 24</span>
+        <a class="jump-link" href="questions.html#q-24" onclick="event.stopPropagation();">← Back to Question 24</a>
+      </summary>
+      <ol class="alpha-list">
+<li>We have
+        \[
+        \vv_i=0\vv_1+\dots+1\vv_i+\dots+0\vv_n,
+        \]
+        so $[\vv_i]_B$ is the vector
+        with $1$ in the $i$th entry and $0$'s in the remaining
+        entries, which is $\e_i$.</li>
+<li>This follows from the linearity of the coordinate vector function.</li>
+</ol>
+    </details>
+  </section>
+  <section id="sol-25" class="sol-box">
+    <details id="details-25">
+      <summary class="sol-top">
+        <span class="sol-title">Solution 25</span>
+        <a class="jump-link" href="questions.html#q-25" onclick="event.stopPropagation();">← Back to Question 25</a>
+      </summary>
+      <p>Note that $[\x]_B = (x_1,\dots,x_n)^T$.
+    We have</p>
+    \[
+    [T(\x)]_C
+    =\sbracelr{T\rbracelr{\sum_{i=1}^n x_i \vv_i}}_C
+    =\sbracelr{\sum_{i=1}^n x_i T(\vv_i)}_C
+    =\sum_{i=1}^n x_i \sbracelr{T(\vv_i)}_C,\tag{1}
+    \]
+    <p>where we have used the linearity of $T$
+    and the linearity of the coordinate vector map $\sbracelr{\cdot}_C$.
+    Now, $[T]_C^B [\x]_B$ is given by</p>
+    \[
+    \rbracelr{[T(\vv_1)]_C | \dots | [T(\vv_n)]_C} \colvec{x_1,\vdots,x_n}
+    =x_1 [T(\vv_1)]_C+\cdots+x_n [T(\vv_n)]_C
+    =\sum_{i=1}^n x_i [T(\vv_i)]_C,\tag{2}
+    \]
+    <p>and since (1) and (2) are equal,
+    the result follows.</p>
+    </details>
+  </section>
+  <section id="sol-26" class="sol-box">
+    <details id="details-26">
+      <summary class="sol-top">
+        <span class="sol-title">Solution 26</span>
+        <a class="jump-link" href="questions.html#q-26" onclick="event.stopPropagation();">← Back to Question 26</a>
+      </summary>
+      <p>We have</p>
+    \[
+    [T]_C^B = \rbracelr{[T(\vv_1)]_C | \dots | [T(\vv_n)]_C}.
+    \]
+    <p>Now, clearly there are as many columns as there are basis vectors in
+    a basis for the domain $V$; i.e. the number of columns is $n=\dim(V)$.
+    Now, since $C$ is a basis for $W$,
+    and $m=\dim(W)$,
+    any vector $[\y]_C$ is in $\F^m$ (assuming the field
+    in question is $\F$).
+    Thus each $[T(\vv_i)]_C \in \F^m$,
+    so there are $m$ rows and $n$ columns.
+    The matrix is $m\times n$.</p>
+    </details>
+  </section>
+  <section id="sol-27" class="sol-box">
+    <details id="details-27">
+      <summary class="sol-top">
+        <span class="sol-title">Solution 27</span>
+        <a class="jump-link" href="questions.html#q-27" onclick="event.stopPropagation();">← Back to Question 27</a>
+      </summary>
+      <p>Using the matrix representation theorem
+    on $\text{id}:V\to V$, we have</p>
+    \[
+    [\text{id}(\x)]_C = [\text{id}]_C^B [\x]_B,
+    \]
+    <p>where we use the basis $B$ in the domain and $C$ in the codomain.
+    Here the matrix 
+    $[\text{id}]_C^B$ has columns 
+    of the form $[\text{id}(\vv_i)]_C =[\vv_i]_C$,
+    and thus the result follows.</p>
+    </details>
+  </section>
+  <section id="sol-28" class="sol-box">
+    <details id="details-28">
+      <summary class="sol-top">
+        <span class="sol-title">Solution 28</span>
+        <a class="jump-link" href="questions.html#q-28" onclick="event.stopPropagation();">← Back to Question 28</a>
+      </summary>
+      <p>Suppose $B=\vset{v}{n}$. We have</p>
+    \[
+    [\text{id}_V]_B^B =\rbracelr{[\vv_1]_B \mid \dots \mid [\vv_n]_B}.
+    \]
+    <p>But $[\vv_i]_B=\e_i$ for all $i$,
+    so</p>
+    \[
+    [\text{id}_V]_B^B=\rbracelr{\e_1 \mid \dots \mid \e_n}=I.
+    \]
+    </details>
+  </section>
+  <section id="sol-29" class="sol-box">
+    <details id="details-29">
+      <summary class="sol-top">
+        <span class="sol-title">Solution 29</span>
+        <a class="jump-link" href="questions.html#q-29" onclick="event.stopPropagation();">← Back to Question 29</a>
+      </summary>
+      <ol class="alpha-list">
+<li>Applying the matrix representation
+        theorem to $S$ and $T$, we know that 
+        for any $\uu \in U$ and $\vv \in V$, we have
+        \[
+        [T(\bd{u})]_{B_V}= [T]_{B_V}^{B_U} [\bd{u}]_{B_U},\tag{1}
+        \]
+        and 
+        \[
+        [S(\bd{v})]_{B_W}= [S]_{B_W}^{B_V} [\bd{v}]_{B_V}.\tag{2}
+        \]
+        Now we want an expression for $S(T(\uu))$,
+        which we can find using (2).
+        Taking $\vv = T(\uu)$ in (2), we obtain
+        \[
+        [S(T(\uu))]_{B_W}= [S]_{B_W}^{B_V} [T(\uu)]_{B_V}.
+        \]
+        Applying (1) to the above result, to simplify $T(\uu)$,
+        we have
+        \[
+        [S(T(\uu))]_{B_W}= [S]_{B_W}^{B_V} [T]_{B_V}^{B_U}[\uu]_{B_U}.
+        \]</li>
+<li>From the previous part
+    \[
+        [S(T(\uu))]_{B_W}= [S]_{B_W}^{B_V} [T]_{B_V}^{B_U}[\uu]_{B_U}.
+        \]
+    for all $\uu$.
+    But the matrix representation theorem
+    on $S\circ T:U\to W$ gives
+    \[
+    [S(T(\uu))]_{B_W}= \sbracelr{S\circ T}_{B_W}^{B_U}[\uu]_{B_U}
+    \]
+    for all $\uu \in U$.
+    Equating, we have $\sbracelr{S\circ T}_{B_W}^{B_U} [\uu]_{B_U} = [S]_{B_W}^{B_V} [T]_{B_V}^{B_U}[\uu]_{B_U}$
+    for all $\uu$, which means the matrices themselves must be equal
+    (e.g. take $[\uu]_{B_U}=\e_i$ for each $i$).</li>
+</ol>
+    </details>
+  </section>
+  <section id="sol-30" class="sol-box">
+    <details id="details-30">
+      <summary class="sol-top">
+        <span class="sol-title">Solution 30</span>
+        <a class="jump-link" href="questions.html#q-30" onclick="event.stopPropagation();">← Back to Question 30</a>
+      </summary>
+      <p>Since $T$ is invertible,
+    $V$ and $W$ must be the same dimension,
+    and so $[T]_C^B$ is $n\times n$, where $n=\dim(V)=\dim(W)$.
+    Using the result from the previous question, we have</p>
+    \[
+     [T]_{C}^B [T\inv]_B^C = [T\circ T\inv] _C^C
+     =[\text{id}_V] _C^C.
+    \]
+    <p>But $[\text{id}_V] _C^C=I$ (see a previous question),
+    so</p>
+    \[
+    [T]_{C}^B [T\inv]_B^C = I.
+    \]
+    <p>Therefore $[T]_{C}^B $ is invertible,
+    with inverse $[T\inv]_B^C$.</p>
+    </details>
+  </section>
+  <section id="sol-31" class="sol-box">
+    <details id="details-31">
+      <summary class="sol-top">
+        <span class="sol-title">Solution 31</span>
+        <a class="jump-link" href="questions.html#q-31" onclick="event.stopPropagation();">← Back to Question 31</a>
+      </summary>
+      <p>This follows from the result in the previous question,
+    by taking $T=\text{id}$,
+    and noting that $\text{id}\inv =\text{id}$
+    (i.e. the identity map is a self inverse).</p>
+    </details>
+  </section>
+  <section id="sol-32" class="sol-box">
+    <details id="details-32">
+      <summary class="sol-top">
+        <span class="sol-title">Solution 32</span>
+        <a class="jump-link" href="questions.html#q-32" onclick="event.stopPropagation();">← Back to Question 32</a>
+      </summary>
+      <p>If we want to use the composition
+    rule for transformation matrices,
+    we need $X[T]_{S'}^S Y$ to be something like</p>
+    \[
+    [T_1]_{C}^{S'} [T]_{S'} ^S [T_2]_S^B= 
+    [T_1 \circ T]_{C}^S
+    [T_2]_S ^B = [T_1 \circ T \circ T_2]_{C}^B,
+    \]
+    <p>for some linear maps $T_1$ and $T_2$.
+    And we want the right-hand side to be $[T]_C^B$,
+    so it makes sense to take $T_1$ and $T_2$ be identity maps.
+    Since we are considering $[T_1]_{C}^{S'}$,
+    and $C$ and $S'$ are bases of $W$,
+    we need $T_1$ to be the identity map on $W$.
+    Similarly, $T_2$ should be the identity map on $V$.
+    We have</p>
+    \[
+    [T]_C^B = [\text{id}_W]_C^{S'} [T]_{S'}^S [\text{id}_V]_S^B.
+    \]
+    <p>Equivalently, $[T]_C^B = [\text{id}_W]_C^{S'} [T]_{S'}^S \rbracelr{[\text{id}_V]_B^S}\inv$.</p>
+    </details>
+  </section>
+  <section id="sol-33" class="sol-box">
+    <details id="details-33">
+      <summary class="sol-top">
+        <span class="sol-title">Solution 33</span>
+        <a class="jump-link" href="questions.html#q-33" onclick="event.stopPropagation();">← Back to Question 33</a>
+      </summary>
+      <p><span class="sub-heading">Method 1.</span>
+    The columns of $[\text{id}]_B^S$
+    are $[\e_1]_B$ and $[\e_2]_B$.
+    We have</p>
+    \[
+    [\text{id}]_B^S = \bracelr{\sbracelr{\colvec{1,0}}_B\mid \sbracelr{\colvec{0,1}}_B},
+    \]
+    <p>so we need to write $\e_1$ and $\e_2$ in terms of $B$.
+    To do so, we will have to solve a linear system</p>
+    </details>
+  </section>
+  <section id="sol-34" class="sol-box">
+    <details id="details-34">
+      <summary class="sol-top">
+        <span class="sol-title">Solution 34</span>
+        <a class="jump-link" href="questions.html#q-34" onclick="event.stopPropagation();">← Back to Question 34</a>
+      </summary>
+      <p>We have</p>
+    \[
+    A^k=(PBP\inv) (PBP\inv)\cdots (PBP\inv),
+    \]
+    <p>where there are $k$ sets of brackets,
+    and we can see that the $P\inv$ and $P$ terms keep cancelling,
+    except the outer ones, leaving us with $PB^k P\inv$.</p>
+    <p>We could formalise this with induction.
+    Clearly the result holds for $k=1$.
+    Now, if it holds for an arbitrary $k$,
+    then for $k+1$, we have</p>
+    \[
+    A^{k+1}=A(A^k)=APB^k P\inv
+    =(PBP\inv) (PB^k P\inv)=PB^{k+1}P\inv,
+    \]
+    <p>and the result follows by induction.</p>
+    </details>
+  </section>
+  <section id="sol-35" class="sol-box">
+    <details id="details-35">
+      <summary class="sol-top">
+        <span class="sol-title">Solution 35</span>
+        <a class="jump-link" href="questions.html#q-35" onclick="event.stopPropagation();">← Back to Question 35</a>
+      </summary>
+      <ol class="alpha-list">
+<li>We have $A=IAI\inv$,
+        so $A$ is similar to itself.</li>
+<li>Suppose $A=PBP\inv$ for some invertible $P$.
+        Then $B=P\inv A P$.
+        But we can say $B=QAQ\inv$ where $Q=P\inv$,
+        so $B$ is similar to $A$.</li>
+<li>Suppose $A=PBP\inv$
+        and $B=QCQ\inv$ for some invertible matrices $P$ and $Q$.
+        Then
+        \[
+        A=PBP\inv=PQCQ\inv P\inv = (PQ)C (PQ)\inv,
+        \]
+        so $A$ is similar to $C$.</li>
+</ol>
+    </details>
+  </section>
+  <section id="sol-36" class="sol-box">
+    <details id="details-36">
+      <summary class="sol-top">
+        <span class="sol-title">Solution 36</span>
+        <a class="jump-link" href="questions.html#q-36" onclick="event.stopPropagation();">← Back to Question 36</a>
+      </summary>
+      <p>By the change of basis formula,
+    we have</p>
+    \[
+    [T]_{B_1}^{B_1}=[\text{id}]_{B_1}^{B_2} [T]_{B_2}^{B_2} [\text{id}]_{B_2}^{B_1}
+    = [\text{id}]_{B_1}^{B_2} [T]_{B_2}^{B_2}\rbracelr{[\text{id}]_{B_1}^{B_2} }\inv,
+    \]
+    <p>so $[T]_{B_1}^{B_1}$ is similar to $[T]_{B_2}^{B_2}$.</p>
+    </details>
+  </section>
+  <section id="sol-37" class="sol-box">
+    <details id="details-37">
+      <summary class="sol-top">
+        <span class="sol-title">Solution 37</span>
+        <a class="jump-link" href="questions.html#q-37" onclick="event.stopPropagation();">← Back to Question 37</a>
+      </summary>
+      <p>Suppose $A$ and $B$ are $n\times n$ similar matrices.
+    Then $A=PBP\inv$ for some $n\times n$ invertible matrix $P$.
+    Then</p>
+    \[
+    \det (A)=\det (PBP\inv)=\det(P)\det(B)\det(P\inv) =\det(P)\det(B)(\det(P))\inv = \det(B).
+    \]
+    </details>
+  </section>
+  <section id="sol-38" class="sol-box">
+    <details id="details-38">
+      <summary class="sol-top">
+        <span class="sol-title">Solution 38</span>
+        <a class="jump-link" href="questions.html#q-38" onclick="event.stopPropagation();">← Back to Question 38</a>
+      </summary>
+      <p>We have</p>
+    \[
+    \tr{AB}=\sum_{i=1}^m [AB]_{ii}=\sum_{i=1}^m \sum_{j=1}^n[A]_{ij}[B]_{ji}.
+    \]
+    <p>Also,</p>
+    \[
+    \tr{BA}=\sum_{j=1}^n [BA]_{jj}=\sum_{j=1}^n \sum_{i=1}^m [B]_{ji}[A]_{ij}.
+    \]
+    <p>The result follows by switching the order of summation.</p>
+    </details>
+  </section>
+  <section id="sol-39" class="sol-box">
+    <details id="details-39">
+      <summary class="sol-top">
+        <span class="sol-title">Solution 39</span>
+        <a class="jump-link" href="questions.html#q-39" onclick="event.stopPropagation();">← Back to Question 39</a>
+      </summary>
+      <p>Suppose $A$ and $B$ are $n\times n$ similar matrices.
+    Then $A=PBP\inv$ for some invertible $n\times n$ matrix $P$.
+    Then</p>
+    \[
+    \tr{A}=\tr{(PB)(P\inv)}=\tr{(P\inv)(PB)}=\tr{B}.
+    \]
+    </details>
+  </section>
+  <section id="sol-40" class="sol-box">
+    <details id="details-40">
+      <summary class="sol-top">
+        <span class="sol-title">Solution 40</span>
+        <a class="jump-link" href="questions.html#q-40" onclick="event.stopPropagation();">← Back to Question 40</a>
+      </summary>
+      <ol class="alpha-list">
+<li>We want to show that $\im{A}=\im{AP}$.
+    Clearly $\im{AP}\subset \im{A}$.
+    Now suppose $\y \in \im{A}$, so $\y=A\x$
+    for some $\x$.
+    We want to show $\y= AP\uu$ for some $\uu$.
+    Well we can write
+    \[
+    \y=A\x=AP\rbracelr{P\inv \x},
+    \]
+    so we have $\y \in \im{AP}$.
+    Thus $\im{A}=\im{AP}$,
+    and $\rank{A}=\rank{AP}$.
+    By the rank-nullity theorem, we have
+    \[
+    \nullity{A}=n-\rank{A}=n-\rank{AP}=\nullity{AP}.
+    \]</li>
+<li>Given any $P\inv \x \in P\inv \ker(A)$ (where $\x \in \ker(A)$),
+    we have $AP(P\inv xx)=A\x=\zvec$,
+    so $P\inv \x \in \ker(AP)$.
+    For the reverse inclusion,
+    suppose we have $\x \in \ker(AP)$.
+    We want to show $\x \in P\inv \ker(A)$,
+    meaning $\x=P\inv \uu$ for some $\uu \in \ker(A)$.
+    Clearly we can write $\x=P\inv P\x$;
+    we just need to check if $P\x \in \ker(A)$.
+    This is indeed true; we have $A(P\x)=\zvec$ since $\x \in \ker(AP)$.
+    
+    Thus $\ker(AP)=P\inv \ker(A)$.</li>
+<li>Clearly $\ker(A)\subset \ker(PA)$
+    since if $A\x=\zvec$ then $PA\x=\zvec$.
+    For the reverse inclusion,
+    suppose $\x \in \ker(PA)$, so $PA\x=\zvec$.
+    Because $P$ is invertible, we obtain $A\x=\zvec$,
+    and thus $\x\in\ker (A)$.
+    Therefore both inclusions hold, so $\ker(A)=\ker(PA)$.
+    Thus $\nullity{A}=\nullity{PA}$,
+    and the ranks are equal as a consequence of the rank-nullity
+    theorem.</li>
+<li>Clearly $\im{PA}\subset P\im{A}$,
+    since any $PA\x \in \im{PA}$
+    can be written as $P\y$ where $\y=A\x\in\im{A}$.
+    Now we show the reverse inclusion.
+    Suppose $\vv\in P\im{A}$.
+    Then we can write $\vv =P\y$ for some $\y \in \im{A}$,
+    and further write $\vv= PA\x$ for some $\x \in A$
+    ($\y=A\x$).
+    Thus $\vv \in \im{PA}$.
+
+    Therefore $\im{PA}=P\im{A}$.</li>
+</ol>
+    </details>
+  </section>
+  <section id="sol-41" class="sol-box">
+    <details id="details-41">
+      <summary class="sol-top">
+        <span class="sol-title">Solution 41</span>
+        <a class="jump-link" href="questions.html#q-41" onclick="event.stopPropagation();">← Back to Question 41</a>
+      </summary>
+      <p>Suppose $A$ and $B$ are $n \times n$ similar matrices.
+    So $A=PBP\inv$ for some invertible matrix $P$.
+    Then</p>
+    \[
+    \rank{A}=\rank{PBP\inv}=\rank{BP\inv}=\rank{B},
+    \]
+    <p>where we use the results from the previous question,
+    noting that $P$ and $P\inv$ are both invertible.
+    Similarly, the nullities are the same.</p>
+    </details>
+  </section>
+  <section id="sol-42" class="sol-box">
+    <details id="details-42">
+      <summary class="sol-top">
+        <span class="sol-title">Solution 42</span>
+        <a class="jump-link" href="questions.html#q-42" onclick="event.stopPropagation();">← Back to Question 42</a>
+      </summary>
+      <ol class="alpha-list">
+<li>We have
+        \[
+        x_k ^2 \leq x_1 ^2 +\dots+x_n^2 =\norm{\x}^2,
+        \]
+        and the result follows by taking square roots.</li>
+<li>Let $\x=(x_1,\dots,x_n)^T$. 
+        We seek an inequality involving $T(\x)$,
+        but also want to use part (a), so
+        we need to involve the coordinates of $\x$ directly somehow,
+        rather than just using $\x$ by itself.
+        We can do this by writing $\x$ in terms of the
+        standard basis:
+        \[
+        T(\x)=T\rbracelr{\sum_{k=1}^n x_k \e_k}
+        =\sum_{k=1}^n x_k T\rbracelr{\e_k}.
+        \]
+        Now,
+        \begin{align*}
+            \norm{T(\x)} &= \norm{\sum_{k=1}^n x_k T\rbracelr{\e_k}}\\
+            &\leq \sum_{k=1}^n \abs{x_k}\norm{T(\e_k)}\tag{triangle inequality}\\
+            &\leq \norm{\x}\sum_{k=1}^n \norm{T(\e_k)}\\
+            &=C\norm{\x},
+        \end{align*}
+        where
+        \[
+        C=\sum_{k=1}^n \norm{T(\e_k)}.
+        \]
+        Since $T$ is not the zero map,
+        we cannot have $T(\e_k)=\zvec$ for all $k$
+        (if it did, then $T$ would map all the basis vectors to zero,
+        so would be the zero map).
+        Thus $\norm{T(\e_k)}>0$ for some $k$,
+        so $C>0$.</li>
+</ol>
+    </details>
+  </section>
+  <section id="sol-43" class="sol-box">
+    <details id="details-43">
+      <summary class="sol-top">
+        <span class="sol-title">Solution 43</span>
+        <a class="jump-link" href="questions.html#q-43" onclick="event.stopPropagation();">← Back to Question 43</a>
+      </summary>
+      <ol class="alpha-list">
+<li>We add the two equations to obtain
+        \[
+        T\uu +T\vv = \lambda_{\uu}\uu+\lambda_{\vv}\vv.\tag{A}
+        \]
+        But the left-hand side is also $T(\uu+\vv)$,
+        and we can apply (*) by taking $\x=\uu+\vv$.
+        We can write
+        \[
+        T(\uu+\vv)=\lambda_{\uu+\vv}\rbracelr{\uu+\vv}
+        =\lambda_{\uu+\vv}\uu+\lambda_{\uu+\vv}\vv.\tag{B}
+        \]
+        From (A) and (B), we obtain
+        \[
+        \lambda_{\uu}\uu+\lambda_{\vv}\vv=
+        \lambda_{\uu+\vv}\uu+\lambda_{\uu+\vv}\vv,
+        \]
+        and so
+        \[
+        \lambda_{\uu}=\lambda_{\uu+\vv}=\lambda_{\vv}
+        \]
+        by equating coefficients, which we can do since $\bracelr{\uu,\vv}$
+        is linearly independent.</li>
+<li>Since $\uu$ and $\vv$ are linearly dependent,
+        we have $\uu =\mu\vv$ for some scalar $\mu$.
+        Then
+        \[
+        T\uu=T(\mu\vv)=\mu T(\vv).
+        \]
+        Applying equations (1) and (2) to the above, we can say
+        \[
+        \lambda_{\uu}\uu = \mu \lambda_{\vv}\vv =\lambda_{\vv}\uu,
+        \]
+        since $\uu=\mu\vv$.
+        Thus $\lambda_{\uu}=\lambda_{\vv}$ since $\uu\neq \zvec$.
+
+        Parts (a) and (b) show that the corresponding scalar is the same for each
+        vector, meaning there exists $\lambda \in \F$
+        such that $T\x=\lambda \x$ for all $\x$.
+        So $T$ is a scalar multiple of the identity map.</li>
+</ol>
+    </details>
+  </section>
+  <section id="sol-44" class="sol-box">
+    <details id="details-44">
+      <summary class="sol-top">
+        <span class="sol-title">Solution 44</span>
+        <a class="jump-link" href="questions.html#q-44" onclick="event.stopPropagation();">← Back to Question 44</a>
+      </summary>
+      <ol class="alpha-list">
+<li>If $\vv$ is not an eigenvector of $T$,
+        then there is no scalar $\lambda$ such that $T(\vv)=\lambda \vv$.
+        Thus $\bracelr{\vv,T(\vv)}$
+        is a linearly independent set.</li>
+<li>We would need to construct a linear map $S:V\to V$
+        such that there is an $\x\in V$ with $S(T(\x))\neq T(S(\x))$.</li>
+<li>We can extend a linearly independent set to a basis,
+        so there is a basis of the form 
+        \[
+        B=\bracelr{\vv,T\vv,\bd{b}_3,\dots,\bd{b}_n}.
+        \]
+        We need to construct $S$, by defining the values of $S$ on the basis $B$,
+        such that $S(T(\x))\neq T(S(\x))$ for some $\x$.
+        Since $T(\vv)$ is one of the basis vectors,
+        it makes sense to consider $\x=\vv$.
+        We could take $S(\vv)=\zvec$,
+        which would mean $T(S(\vv))=\zvec$.
+        We want $S(T(\vv))\neq \zvec$,
+        so we can take $S(T(\vv))=\vv$.
+        Since $\vv \neq \zvec$, we have
+        \[
+        S(T(\vv))\neq T(S(\vv)).
+        \]
+        Now, for the remaining basis vectors, we can just
+        define $S$ to take on the value zero,
+        so $S(\bd{b}_i)=\zvec$ for all $i$.
+        This defines a linear map $S$,
+        which does not commute with $T$, which is a contradiction.</li>
+<li>The map $T\in \mathcal{L}(V)$
+        commutes
+        with all $S\in \mathcal{L}(V)$ if and only if
+        $T$ is a scalar multiple of the identity.</li>
+</ol>
+    </details>
+  </section>
+  <script>
+    function openHashSolution() {
+      const hash = window.location.hash;
+      if (!hash || !hash.startsWith("#sol-")) return;
+      const targetId = "details-" + hash.slice(5);
+      document.querySelectorAll("details[id^='details-']").forEach((el) => {
+        el.open = (el.id === targetId);
+      });
+      const targetSection = document.querySelector(hash);
+      if (targetSection) {
+        targetSection.scrollIntoView({ behavior: "instant" });
+      }
+    }
+    window.addEventListener("DOMContentLoaded", openHashSolution);
+    window.addEventListener("hashchange", openHashSolution);
+  </script>
+</body>
+</html>
